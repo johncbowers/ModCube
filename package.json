@@ -1,0 +1,8 @@
+{
+  "name": "modcube",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cube-layer puzzle with modular arithmetic",
+  "scripts": {"test": "node test.cjs"},
+  "engines": {"node": ">=22"}
+}
