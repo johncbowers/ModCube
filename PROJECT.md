@@ -18,7 +18,7 @@ Easy: all shell values zero, hole anywhere. Hard: additionally hole at canonical
 
 Canvas 2D renders orthographic 3D polygons with backface culling and mean-depth ordering. Centers render at p/n, cube half-edge .92/n. Interior pieces use neutral gray and no labels. They cannot initiate a twist. Reference uses same camera. Desktop fits a fixed normalized model at scale 138; mobile uses tall 800×1080 coordinates and frame fitting, shared by rendering and picking, with enlarged labels. ResizeObserver redraws. View transforms do not squash cubes.
 
-Blue flat shades sampled from official PNG https://icerm.brown.edu/images/nsf-icerm-logo.png: bright #0095DA, medium #155F8D, dark #1F4467. World X faces bright, Z medium, Y dark; sign-symmetric mapping matches cavity walls/floor. Other values use gold/purple/coral/green ramps. Dominant-normal cartoon bands change discretely during turns. Numeric labels preserve non-color information. Legend includes precisely values 0…m−1.
+Blue flat shades sampled from official PNG https://icerm.brown.edu/images/nsf-icerm-logo.png: bright #0095DA, medium #155F8D, dark #1F4467. World X faces bright, Z medium, Y dark; sign-symmetric mapping matches cavity walls/floor. Other values use gold/purple/coral/green ramps. Dominant-normal cartoon bands change discretely during turns. Numeric labels preserve non-color information and are clipped to their own face polygons to prevent text bleeding across edges. Legend includes precisely values 0…m−1.
 
 Picking reverses painter order and unprojects a visible face. Tangent-axis screen velocity infers layer/sign after 12 CSS pixels, then locks the axis. Preview follows up to 90°; >=20px projected movement commits one quarter-turn. Dragging back, Escape, cancellation or capture loss cancels. The signed modulo-m badge is fixed at bottom right, fades with distance, and never follows/obscures cube values. Pointer click focus outline is suppressed; keyboard focus stays inset. Whole reference bounding region including gaps is a camera handle.
 
@@ -32,3 +32,8 @@ Completed size/modulus generalization, shell-only goals, single notch, updated i
 
 ## Run/deploy
 Open `index.html` with adjacent `ui.css`, or serve directory with `python3 -m http.server`. Repo https://github.com/johncbowers/ModCube publishes main/root via GitHub Pages at https://johncbowers.github.io/ModCube/ . Push both source/styles plus docs/tests; confirm deployed asset versions before claiming live verification.
+
+## Current verification / publication status (2026-12-12)
+All dependency-free Node/VM tests pass for this revision. Actual Canvas output was captured using a native Canvas harness and visually inspected for desktop and phone proportions; this exercises renderer code, not browser layout or pointer delivery. Real-browser testing could not be completed: no browser executable is installed locally, installation is blocked, and the separate cloud browser cannot reach the local server. Physical-device touch QA is outstanding.
+
+Changes are committed locally. GitHub push was attempted and failed because this workspace has no credentials; the existing published game is still the earlier version. A recovery bundle includes source and git patches. Apply/push those commits from an authenticated checkout, run the tests again, then check Pages before marking deployment verified.

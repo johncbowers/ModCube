@@ -70,3 +70,4 @@ footer{padding-top:12px;padding-bottom:24px;font-size:12px;color:var(--ui-muted)
 .heading>.settings{margin-left:auto}
 .settings>.setting select,.settings>.field select{max-width:100%}
 @media(max-width:600px){.heading>.settings{order:3;flex-basis:100%;width:100%;margin:5px 0 0;display:flex;gap:10px}.heading>.settings>.setting,.heading>.settings>.field,.heading>.settings>.mode-picker{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px}.heading>.settings label{display:block;font-size:11px;line-height:1.2;margin:0}.heading>.settings select{width:100%;max-width:100%;min-width:0;padding:8px 7px}.heading>.settings .mode-picker{margin:0}}
+input[type="range"]{width:100%;max-width:320px;display:block;margin:8px 0 12px}
