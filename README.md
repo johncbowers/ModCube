@@ -1,37 +1,18 @@
 # ModCube
 
-A browser puzzle combining cube-layer turns and arithmetic modulo 3, inspired by ICERM's seven-cube logo.
+A browser puzzle combining cube-layer turns and modular arithmetic, inspired by ICERM's notched cube.
 
-## Play
+Choose **2×2×2, 3×3×3 or 4×4×4** and **modulus 2–5**. Every size has exactly one missing corner cube. Only the outer shell carries numbers; interior pieces are neutral and do not count toward solving.
 
-Open `index.html` in your browser. No installation, build, server, or network connection is needed.
+- **New puzzle** scrambles; drag a visible cube face to twist a layer. Each quarter-turn adds 1 or subtracts 1 modulo the chosen modulus on affected shell cubes.
+- The signed preview shows the change. Release to commit; drag back or Escape to cancel.
+- **Easy:** every shell value zero, hole anywhere. **Hard:** also match the reference corner.
+- Drag the small reference, Shift-drag, or arrow keys to look around. Camera angle never affects the goal.
+- Size/modulus changes start over; changing Easy/Hard preserves the puzzle.
+- **?** explains all controls. **More** contains animation/scramble settings, rewind, reset and a four-turn experiment.
 
-- Click **New puzzle**, then drag a cube face to twist a layer.
-- Every turn adds **1** or subtracts **1**, modulo 3, on the cubes in that layer. The floating preview shows which change will be applied. Release to commit, or drag back / press Escape to cancel.
-- **Easy** (default): make every cube blue/0. The missing corner can be anywhere.
-- **Hard**: make every cube blue/0 and match the missing corner in the reference.
-- Drag the small reference logo, or Shift-drag anywhere, to rotate the camera. Arrow keys also rotate the view. Camera orientation does not affect the goal.
+Open `index.html` with adjacent `ui.css`. No build, installation, runtime libraries or network connection needed. With Node 22+: `npm test` (no npm install).
 
-The **?** button explains all rules and controls. **More** contains scramble length, animation speed, rewind, solved-state reset, and the four-turn demonstration.
+Read `PROJECT.md` before continuing development. `index.html` holds the game; `ui.css` is the flat product styling; `test.cjs` covers arithmetic, occupancy, inverses, gestures and goals across every size/modulus.
 
-## Run and test
-
-Open `index.html` directly, or optionally run `python3 -m http.server 8000` here and visit http://localhost:8000/ .
-
-With Node.js 22 or newer:
-
-```sh
-npm test
-```
-
-No `npm install` is required. Tests cover move inverses, modular cycles, scramble reversal, gestures, help, shading, camera controls, both difficulty goals, and solved feedback. The tests use a DOM/canvas stub; actual browser visual QA is still needed.
-
-## GitHub Pages
-
-After the files are pushed, open the repository's **Settings → Pages**. Select **Deploy from a branch**, choose **main** and **/(root)**, and save. After deployment succeeds the expected URL is https://johncbowers.github.io/ModCube/ . This source push does not itself enable Pages.
-
-## Development
-
-`index.html` contains all HTML, CSS, game logic and rendering. `test.cjs` is a dependency-free test runner. Read `PROJECT.md` for mathematical rules, decisions, completed work, tests and known limitations before continuing development.
-
-Independent geometric interpretation inspired by ICERM's cube; not exact official logo artwork or an endorsement. Blue face tones were sampled from the official logo. No external runtime assets or libraries are used.
+Published from main/root at https://johncbowers.github.io/ModCube/ . Independent interpretation, not official logo artwork/endorsement.
