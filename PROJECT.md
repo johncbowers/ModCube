@@ -46,6 +46,13 @@ A labeled Easy/Hard mode selector beside the title defaults to Easy on load. The
 
 A persistent, prominent green Solved! banner above the model reports the completed mode/goal. It appears whenever an active puzzle meets that goal, after animations finish; it is not dependent on the latest status message and remains through camera movement. Reset/initial display of the solved shape suppresses celebration. New puzzle or the first player turn activates completion checking. Banner hides during a tentative twist or turn sequence and re-evaluates on cancellation, undo, rewind and mode change. It does not freeze play: further moves can make the goal unsolved again. Tests cover default Easy, wrong-corner all-blue acceptance/rejection, nonzero rejection in both modes, switching without puzzle mutation, banner visibility, reset suppression, solving via undo and persistence through camera orbit.
 
+## Responsive mobile framing
+For rendered canvas widths <=520 CSS pixels, `syncSceneLayout` uses a taller logical 800 × 1080 scene rather than scaling the desktop 800 × 600 composition. The reference sits in a reserved top strip (center 680,80; scale 40). Main-puzzle framing is horizontally centered and fits the remaining space from y=165 to H−24, with 20 logical pixels of side clearance. The default mobile view fills >85% of canvas width. Phone page/panel padding is reduced; phase numerals are larger relative to the model.
+
+`scene.main` and `scene.reference` centralize render frames for drawing, reference hit testing and main-face unprojection. Fits use all eight full-cube corners to avoid zoom changing merely because the hole moves, plus currently animated face vertices to avoid clipping during twists. Camera rotations/turns can adjust the fitted scale. Responsive H is also used in pointer conversion; CSS preserves the backing canvas aspect ratio. ResizeObserver redraws when the canvas size changes, restoring desktop framing above the threshold. Desktop camera scale/positions are unchanged.
+
+Tests simulate 320/375/430px widths: >85% model width at the default camera, correct picking/unprojection, mobile miniature orbit without puzzle changes, turn bounds at multiple camera/rotation angles, and reflow to desktop. These are DOM/geometry tests, not screenshots or physical-device testing. Manual QA should check phone portrait/landscape, resizing, actual finger targets, page scrolling, and the fixed arithmetic badge.
+
 ## Completed and outstanding tasks
 - [x] Mathematical model, modular moves and reversible history.
 - [x] Animated 3D renderer, labels, camera, reference and direct layer manipulation.
@@ -55,6 +62,7 @@ A persistent, prominent green Solved! banner above the model reports the complet
 - [x] Expanded instructions in ? help dialog and fading signed arithmetic preview during drag.
 - [x] Editor-reviewed control hierarchy: primary play toolbar, collapsed More, single status channel and cleaner header.
 - [x] Easy/Hard goals, mode selector, explicit reference captions and prominent persistent solved banner.
+- [x] Tight mobile framing with a top-strip reference, shared responsive render/picking transforms and resize handling.
 - [ ] Real browser visual/interaction QA, especially gesture feel and mobile layout.
 - [ ] Directional arrow hints, touch twist mode, save/share and difficulty refinement.
 - [ ] Analyze state space/optimal solutions if useful.
