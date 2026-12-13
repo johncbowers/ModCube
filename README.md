@@ -5,7 +5,7 @@ A browser puzzle combining cube-layer turns and modular arithmetic, inspired by 
 Choose **2×2×2, 3×3×3 or 4×4×4** and **modulus 2–5**. Every size has exactly one missing corner cube. Only the outer shell carries numbers; interior pieces are neutral and do not count toward solving.
 
 - **New puzzle** scrambles; drag a visible cube face to twist a layer. Each quarter-turn adds 1 or subtracts 1 modulo the chosen modulus on affected shell cubes.
-- The signed preview shows the change. Release to commit; drag back or Escape to cancel.
+- The color wheel shows how each color changes. Its arrows fade in during a twist and reverse when you drag the other way; it adapts to the selected modulus. The signed preview shows the same change. Release to commit; drag back or Escape to cancel.
 - **Easy:** every shell value zero, hole anywhere. **Hard:** also match the reference corner.
 - Drag the small reference, Shift-drag, or arrow keys to look around. Camera angle never affects the goal.
 - Size/modulus changes start over; changing Easy/Hard preserves the puzzle.
