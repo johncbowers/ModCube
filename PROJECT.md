@@ -41,8 +41,10 @@ Completed size/modulus generalization, shell-only goals, single notch, updated i
 Open `index.html` with adjacent `ui.css`, or serve directory with `python3 -m http.server`. Repo https://github.com/johncbowers/ModCube publishes main/root via GitHub Pages at https://johncbowers.github.io/ModCube/ . Push both source/styles plus docs/tests; confirm deployed asset versions before claiming live verification.
 
 ## Current verification / publication status (2026-12-13)
-The previous larger-cube/modulus revision is on remote main (`810cca6`) and appears in the user's uploaded interface sketch. The local standalone checkout for this change is `repos/ModCube` under the workshop workspace.
+The previous larger-cube/modulus revision is on remote main (`810cca6`). The color-wheel feature was committed as `4135124` and pushed successfully to main. GitHub Pages at https://johncbowers.github.io/ModCube/ was then opened and confirmed to contain the new widget. The local standalone checkout is `repos/ModCube` under the workshop workspace.
 
-The full dependency-free Node/VM suite passes, including the new wheel checks. Full-browser verification of the wheel is pending: local headless Chrome exited unsuccessfully and the browser tool blocks file URLs. No local browser layout or physical-touch verification is claimed. Existing renderer limitations remain as above.
+The full dependency-free Node/VM suite passes, including the wheel geometry/behavior checks. Static checks also passed unique HTML IDs/accessibility references, balanced CSS and phone top-strip sizing. Local headless Chrome failed and file URLs were blocked by the browser tool; those attempts did not establish local-browser QA.
 
-This revision is prepared for commit/push to the existing ModCube repository. Confirm push and Pages before marking it live. Publishing is already authorized by the ongoing project request.
+Actual published-page verification succeeded in the in-app browser: desktop at the normal 1280×720 viewport, a 375×812 phone viewport with five colors, two-color and four-color selections, a real layer drag showing Back/counterclockwise arcs and the correct Blue→Coral transition at modulus 4, and Undo. The phone page had no horizontal overflow and the wheel used pointer-events:none. The temporary phone viewport was reset. A live mid-turn screenshot was captured showing the curved arrows beside the model. Drag-reversal and cancellation timing are covered by the automated interaction checks; physical-device touch testing remains outstanding.
+
+Feature code and documentation are published to the existing repository; no build step is required. Existing renderer/solver limitations remain as above.
